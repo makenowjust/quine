@@ -15,7 +15,7 @@ I have three policies:
 Languages
 ---
 
-Quine is implemented in 324 programming languages!
+Quine is implemented in 325 programming languages!
 
 <details>
   <summary>List of Languages</summary>
@@ -344,6 +344,7 @@ Quine is implemented in 324 programming languages!
   - [Tya](https://tya-lang.org)
   - [Uiua](https://www.uiua.org)
   - [Goose](https://github.com/aardappel/goose/)
+  - [Emela](https://github.com/emela-lang/emela)
 
 </details>
 

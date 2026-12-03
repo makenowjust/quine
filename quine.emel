@@ -1,0 +1,43 @@
+import Std.Console.{Console}
+import Std.Platform.{Platform}
+
+fn main() {
+  s0 = """
+    import Std.Console.{Console}
+    import Std.Platform.{Platform}
+    
+    fn main() {
+      s0 = ""%""
+      nl = String.from_code_point(0x0A).or("")
+      s1 = List.flat_map(s0.code_points(), |c| {
+        if c == 0x25 {
+          [0x22, 0x0A, 0x20, 0x20, 0x20, 0x20]
+            |> List.append(s0.split(nl).join(nl.append("    ")).code_points())
+            |> List.append([0x0A, 0x20, 0x20, 0x20, 0x20, 0x22])
+        } else {
+          [c]
+        }
+      })
+      s = List.map(s1, |c| String.from_code_point(c).or("")).join("")
+      with Platform {
+        console <- Console
+        console.print_line(s)
+      }
+    }
+    """
+  nl = String.from_code_point(0x0A).or("")
+  s1 = List.flat_map(s0.code_points(), |c| {
+    if c == 0x25 {
+      [0x22, 0x0A, 0x20, 0x20, 0x20, 0x20]
+        |> List.append(s0.split(nl).join(nl.append("    ")).code_points())
+        |> List.append([0x0A, 0x20, 0x20, 0x20, 0x20, 0x22])
+    } else {
+      [c]
+    }
+  })
+  s = List.map(s1, |c| String.from_code_point(c).or("")).join("")
+  with Platform {
+    console <- Console
+    console.print_line(s)
+  }
+}
